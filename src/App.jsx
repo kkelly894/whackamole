@@ -3,6 +3,16 @@ import { useState } from "react";
 export default function App() {
   const [gameStart, setGameStart] = useState(false);
   const [score, setScore] = useState(0);
+  const holes = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+  const [moleInHole, setMoleInHole] = useState(Math.floor(Math.random() * 9));
+  const [molePosition, setMolePosition] = useState(
+    Math.floor(Math.random() * 9),
+  );
+
+  function whackIt() {
+    console.log("Get rekt");
+    setScore(score + 1);
+  }
 
   if (!gameStart) {
     return (
@@ -25,8 +35,12 @@ export default function App() {
 
   return (
     <>
-      <h2>The games have begun!</h2>
-      <p>How many moles will you whack?</p>
+      <h2>Score: {score}</h2>
+      <div>
+        {holes.map((hole) => (
+          <button key={hole}>{hole === molePosition ? "🐸" : "Hole"}</button>
+        ))}
+      </div>
     </>
   );
 }
